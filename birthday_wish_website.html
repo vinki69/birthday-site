@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Aditi ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#ffd1dc,#ffe6f0,#fbc2eb,#c2e9fb);
+  font-family:'Poppins',sans-serif;
+}
+
+.stage{
+  width:100%;
+  max-width:430px;
+  height:100vh;
+  position:relative;
+  text-align:center;
+}
+
+/* 🎈 Balloons */
+.balloon{
+  position:absolute;
+  bottom:-120px;
+  width:60px;
+  height:80px;
+  border-radius:50% 50% 50% 50%;
+  background:radial-gradient(circle at 30% 30%,#fff,transparent), var(--c);
+  animation:float 12s linear infinite;
+}
+@keyframes float{
+  to{transform:translateY(-130vh)}
+}
+
+/* 🎬 Slides */
+.slide{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:85%;
+  opacity:0;
+  transition:opacity 1s ease;
+  z-index:5;
+}
+.slide.show{opacity:1}
+.slide img{width:100%; border-radius:16px}
+
+/* 🎂 Cake */
+.cake{
+  position:absolute;
+  bottom:120px;
+  left:50%;
+  transform:translateX(-50%);
+  width:260px;
+  display:none;
+}
+
+.name-on-cake{
+  font-family:'Playfair Display',serif;
+  color:#fff;
+  font-size:22px;
+  margin-bottom:8px;
+  opacity:0;
+  transition:opacity 1s ease;
+  text-shadow:0 0 12px #ff5e8a;
+}
+.cake.glow .name-on-cake{opacity:1}
+
+.layer{
+  height:60px;
+  border-radius:14px;
+  margin-top:6px;
+  background:linear-gradient(#ff9aa2,#ff5e8a);
+  box-shadow:0 8px 0 #e06775;
+}
+.layer.mid{background:linear-gradient(#ffb7b2,#ff8fa3)}
+.layer.top{background:linear-gradient(#ffdac1,#ffc8a2)}
+
+.candles{
+  display:flex;
+  justify-content:space-around;
+  margin-bottom:-10px;
+}
+.candle{width:10px;height:38px;background:white;border-radius:5px;position:relative}
+.flame{
+  width:12px;height:18px;border-radius:50%;position:absolute;top:-18px;left:50%;
+  transform:translateX(-50%);
+  background:radial-gradient(circle,#fff176,#ff9800);
+  animation:flicker .2s infinite alternate;
+}
+@keyframes flicker{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(.85)}}
+.blow .flame{opacity:0}
+
+/* 🎁 Card */
+.card{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:320px;height:220px;
+  perspective:1200px;
+  opacity:0;z-index:6;
+}
+.card.show{opacity:1}
+.card-inner{
+  width:100%;height:100%;
+  transform-style:preserve-3d;
+  animation:openCard 3s ease forwards;
+}
+@keyframes openCard{to{transform:rotateY(-180deg)}}
+.card-front,.card-back{
+  position:absolute;width:100%;height:100%;
+  backface-visibility:hidden;border-radius:14px;
+  box-shadow:0 20px 40px rgba(0,0,0,.25)
+}
+.card-front{
+  background:#ff5e8a;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:26px
+}
+.card-back{
+  background:#fff;transform:rotateY(180deg);
+  padding:14px;overflow-y:auto
+}
+.photo{
+  width:80px;height:80px;border-radius:50%;
+  margin:0 auto 8px;
+  background:url('her-photo.jpg') center/cover no-repeat;
+  border:3px solid #ff5e8a
+}
+.card-back h2{font-family:'Playfair Display',serif;color:#ff5e8a;margin:6px 0}
+.card-back p{font-size:12px;color:#444;line-height:1.5}
+.signature{margin-top:8px;font-weight:500}
+
+</style>
+</head>
+<body>
+
+<audio src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9a6b0bbf44.mp3" autoplay loop></audio>
+
+<div class="stage">
+
+  <!-- Slides -->
+  <div class="slide" id="s1"><h2>You make my world brighter ✨</h2></div>
+  <div class="slide" id="s2"><img src="img1.jpg"></div>
+  <div class="slide" id="s3"><h2>Every smile of yours feels like home ❤️</h2></div>
+  <div class="slide" id="s4"><img src="img2.jpg"></div>
+
+  <!-- Cake -->
+  <div class="cake" id="cake">
+    <div class="name-on-cake">Aditi ❤️</div>
+    <div class="candles">
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+    <div class="layer top"></div>
+    <div class="layer mid"></div>
+    <div class="layer"></div>
+  </div>
+
+  <!-- Card -->
+  <div class="card" id="card">
+    <div class="card-inner">
+      <div class="card-front">Happy Birthday</div>
+      <div class="card-back">
+        <div class="photo"></div>
+        <h2>Happy Birthday, Aditi ❤️</h2>
+        <p>Happy Birthday to the most beautiful soul I know. Today isn’t just about candles and wishes—it’s about celebrating you.</p>
+        <p>You are my princess, my safe place, and my biggest blessing.</p>
+        <div class="signature">Always yours,<br>Utkarsh ❤️</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// scroll lock
+window.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+window.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+
+// balloons
+for(let i=0;i<10;i++){
+  const b=document.createElement('div');
+  b.className='balloon';
+  b.style.left=Math.random()*100+'vw';
+  b.style.setProperty('--c',`hsl(${Math.random()*360},80%,70%)`);
+  b.style.animationDuration=8+Math.random()*6+'s';
+  document.body.appendChild(b);
+}
+
+// slides sequence
+const slides=['s1','s2','s3','s4'];
+let i=0;
+function nextSlide(){
+  if(i>0) document.getElementById(slides[i-1]).classList.remove('show');
+  if(i<slides.length){
+    document.getElementById(slides[i]).classList.add('show');
+    i++; setTimeout(nextSlide,2600);
+  }else{
+    document.getElementById('cake').style.display='block';
+    setTimeout(()=>document.getElementById('cake').classList.add('blow'),4000);
+    setTimeout(()=>document.getElementById('cake').classList.add('glow'),4200);
+    setTimeout(()=>document.getElementById('card').classList.add('show'),6500);
+  }
+}
+nextSlide();
+</script>
+
+</body>
+</html>
